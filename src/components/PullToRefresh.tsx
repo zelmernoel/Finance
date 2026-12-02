@@ -14,9 +14,18 @@ import { useEffect, useRef, useState } from 'react';
 // Greift nur, wenn die Seite ganz oben steht und keine Vollbild-Ansicht offen
 // ist (die sperrt den Body-Scroll).
 
-const TRIGGER = 64;   // px Platzhalterhöhe bis zum Auslösen
-const MAX_PULL = 110;
-const DAMPING = 0.5;  // Gummiband: Finger bewegt sich doppelt so weit wie der Inhalt
+const TRIGGER = 72;   // px Platzhalterhöhe bis zum Auslösen
+const MAX_PULL = 160; // Obergrenze, der der Inhalt sich nur annähert, nie erreicht
+
+// Gummiband-Kurve wie bei iOS (UIScrollView): anfangs folgt der Inhalt dem
+// Finger fast 1:1, je weiter man zieht, desto zäher wird es und nähert sich
+// MAX_PULL an. Es gibt keine harte Kante, an der es plötzlich stehen bleibt.
+// Mit c = 0.7 braucht es rund 190px Fingerweg bis zur Auslöseschwelle — man
+// muss also bewusst weit ziehen.
+function rubberBand(dy: number): number {
+  const c = 0.7;
+  return (1 - 1 / ((dy * c) / MAX_PULL + 1)) * MAX_PULL;
+}
 
 const SPOKES = Array.from({ length: 12 }, (_, i) => i);
 
@@ -43,7 +52,7 @@ export default function PullToRefresh() {
       if (window.scrollY > 0) { startY.current = null; set(0); setDragging(false); return; }
       if (e.cancelable) e.preventDefault(); // eigenes Überziehen des Browsers unterdrücken
       setDragging(true);
-      set(Math.min(MAX_PULL, dy * DAMPING));
+      set(rubberBand(dy));
     }
     function onEnd() {
       if (startY.current === null) return;

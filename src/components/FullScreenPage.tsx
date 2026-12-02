@@ -17,7 +17,9 @@ import { createPortal } from 'react-dom';
 //
 // Auf dem Handy endet die Ansicht über der unteren Navigationsleiste (60px +
 // Safe Area, wie beim „Mehr“-Sheet), damit das Menü sichtbar und bedienbar bleibt;
-// am Desktop liegt sie über der ganzen Seite.
+// Der Plus-Button ragt 20px über die Leiste: Die Leiste liegt deshalb im z-Index
+// über dieser Ansicht, und unten ist mobil Platz (pb-8), damit er nichts überdeckt.
+// Am Desktop liegt sie über der ganzen Seite.
 //
 // Warum Scroll-Sperre: Sonst scrollt auf dem Handy die Seite dahinter mit,
 // sobald man am Ende der Ansicht weiterwischt.
@@ -71,13 +73,13 @@ export default function FullScreenPage({ title, onClose, children, footer }: Pro
       </header>
 
       <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-        <div className="max-w-lg mx-auto w-full px-4 py-5 pb-6 lg:pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+        <div className="max-w-lg mx-auto w-full px-4 py-5 pb-8 lg:pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
           {children}
         </div>
       </div>
 
       {footer && (
-        <div className="flex-shrink-0 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 pt-3 pb-3 lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+        <div className="flex-shrink-0 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 pt-3 pb-8 lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <div className="max-w-lg mx-auto w-full">{footer}</div>
         </div>
       )}

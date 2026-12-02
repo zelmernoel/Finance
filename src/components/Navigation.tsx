@@ -246,10 +246,12 @@ export default function Navigation() {
       </nav>
 
       {/* ── Mobile Bottom Nav (hidden on lg+) ────────────────────────────────── */}
+      {/* z-[60]: über Vollbild-Ansichten (z-50), damit die Leiste samt hervorstehendem
+          Plus-Button nie verdeckt wird. */}
       {/* pb: Home-Indikator des iPhones freihalten. Die Nav wird dadurch um
           genau env(safe-area-inset-bottom) höher — "Mehr"-Sheet, Toast und das
           Seitenende in MainApp rechnen denselben Betrag auf. */}
-      <nav className="fixed bottom-0 inset-x-0 z-10 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 lg:hidden">
+      <nav className="fixed bottom-0 inset-x-0 z-[60] bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 lg:hidden">
         <div className="flex items-end justify-around px-1 pt-1 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
           {MOBILE_TABS.map((t) => {
             if (t.to === ROUTES.new) {
@@ -320,10 +322,10 @@ export default function Navigation() {
         <>
           {/* backdrop */}
           <div
-            className="fixed inset-0 z-20 lg:hidden"
+            className="fixed inset-0 z-[55] lg:hidden"
             onClick={() => setMoreOpen(false)}
           />
-          <div className="sheet-enter fixed bottom-[calc(60px+env(safe-area-inset-bottom))] inset-x-0 z-30 lg:hidden">
+          <div className="sheet-enter fixed bottom-[calc(60px+env(safe-area-inset-bottom))] inset-x-0 z-[65] lg:hidden">
             <div className="mx-3 mb-2 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
               {([
                 { to: ROUTES.recurring, label: 'Daueraufträge', desc: 'Wiederkehrende Buchungen verwalten' },
