@@ -12,6 +12,7 @@ import { useToast } from './components/Toast';
 import Navigation from './components/Navigation';
 import GuestBanner from './components/GuestBanner';
 import MigrateModal from './components/MigrateModal';
+import PullToRefresh from './components/PullToRefresh';
 import Onboarding from './components/Onboarding';
 import {
   hasGuestData, getAllGuestData, clearAllGuestData,
@@ -382,6 +383,7 @@ export default function MainApp() {
         aria-hidden="true"
         className="fixed top-0 inset-x-0 z-[15] h-[env(safe-area-inset-top)] bg-page"
       />
+      <PullToRefresh onRefresh={async () => { await loadData({ silent: true }); }} />
       {!user && <GuestBanner />}
       <Navigation />
 
