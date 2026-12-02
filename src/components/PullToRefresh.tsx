@@ -14,20 +14,21 @@ import { useEffect, useRef, useState } from 'react';
 // Greift nur, wenn die Seite ganz oben steht und keine Vollbild-Ansicht offen
 // ist (die sperrt den Body-Scroll).
 
-const TRIGGER = 72;   // px Platzhalterhöhe bis zum Auslösen
-const MAX_PULL = 160; // Obergrenze, der der Inhalt sich nur annähert, nie erreicht
+const TRIGGER = 90;   // px Platzhalterhöhe bis zum Auslösen
+const MAX_PULL = 180; // Obergrenze, der der Inhalt sich nur annähert, nie erreicht
 
 // Gummiband-Kurve wie bei iOS (UIScrollView): anfangs folgt der Inhalt dem
 // Finger fast 1:1, je weiter man zieht, desto zäher wird es und nähert sich
 // MAX_PULL an. Es gibt keine harte Kante, an der es plötzlich stehen bleibt.
-// Mit c = 0.7 braucht es rund 190px Fingerweg bis zur Auslöseschwelle — man
+// Mit c = 0.6 braucht es rund 300px Fingerweg bis zur Auslöseschwelle — man
 // muss also bewusst weit ziehen.
 function rubberBand(dy: number): number {
-  const c = 0.7;
+  const c = 0.6;
   return (1 - 1 / ((dy * c) / MAX_PULL + 1)) * MAX_PULL;
 }
 
-const SPOKES = Array.from({ length: 12 }, (_, i) => i);
+const SPOKE_COUNT = 8; // weniger, dickere Speichen: ruhiger und besser lesbar als 12 dünne
+const SPOKES = Array.from({ length: SPOKE_COUNT }, (_, i) => i);
 
 export default function PullToRefresh() {
   const [pull, setPull] = useState(0);
@@ -63,7 +64,7 @@ export default function PullToRefresh() {
         setRefreshing(true);
         set(TRIGGER - 8);
         // Spinner kurz sichtbar, dann echtes Neuladen
-        window.setTimeout(() => window.location.reload(), 450);
+        window.setTimeout(() => window.location.reload(), 900);
         return;
       }
       set(0);
@@ -82,7 +83,7 @@ export default function PullToRefresh() {
   }, []);
 
   const progress = Math.min(1, pull / TRIGGER);
-  const visibleSpokes = refreshing ? 12 : Math.ceil(progress * 12);
+  const visibleSpokes = refreshing ? SPOKE_COUNT : Math.ceil(progress * SPOKE_COUNT);
 
   return (
     <div
@@ -90,13 +91,13 @@ export default function PullToRefresh() {
       className="overflow-hidden flex items-center justify-center text-gray-500 dark:text-gray-400"
       style={{ height: pull, transition: dragging ? 'none' : 'height 0.25s cubic-bezier(0.32, 0.72, 0, 1)' }}
     >
-      {pull > 4 && (
-        <svg width="22" height="22" viewBox="0 0 24 24" className={refreshing ? 'ios-spinner' : ''}
+      {pull > 16 && (
+        <svg width="36" height="36" viewBox="0 0 24 24" className={refreshing ? 'ios-spinner' : ''}
           style={{ opacity: refreshing ? 1 : Math.min(1, progress * 1.4) }}>
           {SPOKES.map(i => (
-            <line key={i} x1="12" y1="3" x2="12" y2="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
-              transform={`rotate(${i * 30} 12 12)`}
-              opacity={refreshing ? 0.2 + (i / 11) * 0.8 : i < visibleSpokes ? 0.9 : 0.15} />
+            <line key={i} x1="12" y1="2.5" x2="12" y2="8" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"
+              transform={`rotate(${i * (360 / SPOKE_COUNT)} 12 12)`}
+              opacity={refreshing ? 0.2 + (i / (SPOKE_COUNT - 1)) * 0.8 : i < visibleSpokes ? 0.9 : 0.15} />
           ))}
         </svg>
       )}
