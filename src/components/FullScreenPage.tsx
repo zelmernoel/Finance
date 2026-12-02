@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
 // ── Vollbild-Ansicht ──────────────────────────────────────────────────────────
@@ -27,28 +27,35 @@ interface Props {
 }
 
 export default function FullScreenPage({ title, onClose, children, footer }: Props) {
+  // Schließen über Pfeil/Escape fährt erst nach unten weg, dann wird wirklich geschlossen.
+  const [closing, setClosing] = useState(false);
+  const requestClose = useCallback(() => {
+    setClosing(true);
+    window.setTimeout(onClose, 200);
+  }, [onClose]);
+
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') requestClose(); };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener('keydown', onKey);
     };
-  }, [onClose]);
+  }, [requestClose]);
 
   return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="page-enter fixed inset-0 z-50 flex flex-col bg-page text-gray-900 dark:text-gray-100"
+      className={`${closing ? 'page-exit' : 'page-enter'} fixed inset-0 z-50 flex flex-col bg-page text-gray-900 dark:text-gray-100`}
     >
       <header className="flex-shrink-0 flex items-center gap-2 px-2 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))] border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
         <button
           type="button"
-          onClick={onClose}
+          onClick={requestClose}
           aria-label="Zurück"
           className="w-11 h-11 flex items-center justify-center rounded text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
         >

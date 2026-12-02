@@ -81,7 +81,7 @@ export default function Onboarding({ settings, onSaveSettings }: Props) {
 
   return (
     <>
-      <div className="fixed inset-0 bg-black/40 dark:bg-black/60 z-50" aria-hidden="true" />
+      <div className="backdrop-enter fixed inset-0 bg-black/40 dark:bg-black/60 z-50" aria-hidden="true" />
       <div
         role="dialog"
         aria-modal="true"

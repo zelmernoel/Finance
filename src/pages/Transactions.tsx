@@ -730,7 +730,7 @@ export default function Transactions({
       {/* ── Receipt Modal ─────────────────────────────────────────────── */}
       {receiptModal && (
         <>
-          <div className="fixed inset-0 bg-black/50 z-40" onClick={() => setReceiptModal(null)} />
+          <div className="backdrop-enter fixed inset-0 bg-black/50 z-40" onClick={() => setReceiptModal(null)} />
           <div className="modal-enter fixed inset-x-4 top-1/2 -translate-y-1/2 z-50 max-w-lg mx-auto">
             <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl overflow-hidden">
               {/* Header */}

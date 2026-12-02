@@ -88,7 +88,7 @@ export default function McpModal({ onClose }: Props) {
   return (
     <>
       <div
-        className="fixed inset-0 bg-black/40 dark:bg-black/60 z-50"
+        className="backdrop-enter fixed inset-0 bg-black/40 dark:bg-black/60 z-50"
         onClick={onClose}
         aria-hidden="true"
       />

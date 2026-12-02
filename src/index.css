@@ -270,11 +270,35 @@ body {
 
 /* Vollbild-Ansicht: weiches Einblenden von unten */
 @keyframes pageEnter {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
 }
+@keyframes pageExit {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+/* Von unten hereinfahren: kurz (0.26s), aber klar als Bewegung erkennbar.
+   Die Kurve startet schnell und bremst weich — fühlt sich nach iOS an. */
 .page-enter {
-  animation: pageEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: pageEnter 0.26s cubic-bezier(0.32, 0.72, 0, 1) backwards;
+}
+.page-exit {
+  animation: pageExit 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+/* Abdunkelung hinter Fenstern blendet ein statt aufzuspringen */
+@keyframes backdropEnter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.backdrop-enter {
+  animation: backdropEnter 0.18s ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .page-exit, .backdrop-enter, .sheet-enter, .modal-enter, .tab-enter {
+    animation-duration: 0.01ms;
+  }
 }
 
 /* Category row: slides in from the direction it came from */
@@ -301,11 +325,11 @@ body {
 
 /* Bottom sheet slide-up */
 @keyframes sheetEnter {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(40px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 .sheet-enter {
-  animation: sheetEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: sheetEnter 0.24s cubic-bezier(0.32, 0.72, 0, 1) backwards;
 }
 
 /* Modal: fade + gentle scale.
@@ -318,7 +342,7 @@ body {
   to   { opacity: 1; transform: scale(1); }
 }
 .modal-enter {
-  animation: modalEnter 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: modalEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 /* Inline content (confirm rows, csv preview etc.) */

@@ -17,7 +17,7 @@ export default function MigrateModal({ transactionCount, onImport, onDiscard }: 
   }
 
   return (
-    <div className="fixed inset-0 bg-black/40 dark:bg-black/60 z-50 flex items-center justify-center px-4">
+    <div className="backdrop-enter fixed inset-0 bg-black/40 dark:bg-black/60 z-50 flex items-center justify-center px-4">
       <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-sm w-full p-6">
         <div className="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center mb-4 mx-auto">
           <svg className="w-5 h-5" style={{ color: ACCENT }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
