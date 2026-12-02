@@ -15,6 +15,10 @@ import { createPortal } from 'react-dom';
 // nicht dort, wo der Nutzer hinschaut. Unter body gibt es keinen solchen
 // Vorfahren, `inset-0` meint also immer das sichtbare Fenster.
 //
+// Auf dem Handy endet die Ansicht über der unteren Navigationsleiste (60px +
+// Safe Area, wie beim „Mehr“-Sheet), damit das Menü sichtbar und bedienbar bleibt;
+// am Desktop liegt sie über der ganzen Seite.
+//
 // Warum Scroll-Sperre: Sonst scrollt auf dem Handy die Seite dahinter mit,
 // sobald man am Ende der Ansicht weiterwischt.
 
@@ -50,7 +54,7 @@ export default function FullScreenPage({ title, onClose, children, footer }: Pro
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className={`${closing ? 'page-exit' : 'page-enter'} fixed inset-0 z-50 flex flex-col bg-page text-gray-900 dark:text-gray-100`}
+      className={`${closing ? 'page-exit' : 'page-enter'} fixed inset-x-0 top-0 bottom-[calc(60px+env(safe-area-inset-bottom))] lg:bottom-0 z-50 flex flex-col bg-page text-gray-900 dark:text-gray-100`}
     >
       <header className="flex-shrink-0 flex items-center gap-2 px-2 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))] border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
         <button
@@ -67,13 +71,13 @@ export default function FullScreenPage({ title, onClose, children, footer }: Pro
       </header>
 
       <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-        <div className="max-w-lg mx-auto w-full px-4 py-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+        <div className="max-w-lg mx-auto w-full px-4 py-5 pb-6 lg:pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
           {children}
         </div>
       </div>
 
       {footer && (
-        <div className="flex-shrink-0 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+        <div className="flex-shrink-0 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 pt-3 pb-3 lg:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
           <div className="max-w-lg mx-auto w-full">{footer}</div>
         </div>
       )}
