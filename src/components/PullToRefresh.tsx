@@ -95,7 +95,7 @@ export default function PullToRefresh() {
         <svg width="36" height="36" viewBox="0 0 24 24" className={refreshing ? 'ios-spinner' : ''}
           style={{ opacity: refreshing ? 1 : Math.min(1, progress * 1.4) }}>
           {SPOKES.map(i => (
-            <line key={i} x1="12" y1="2.5" x2="12" y2="8" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"
+            <line key={i} x1="12" y1="2" x2="12" y2="6.5" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"
               transform={`rotate(${i * (360 / SPOKE_COUNT)} 12 12)`}
               opacity={refreshing ? 0.2 + (i / (SPOKE_COUNT - 1)) * 0.8 : i < visibleSpokes ? 0.9 : 0.15} />
           ))}
