@@ -260,8 +260,21 @@ body {
   from { opacity: 0; transform: translateY(5px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+/* fill-mode `backwards` statt `both`: mit `both` blieb nach dem Ende
+   transform: translateY(0) stehen. Ein transform macht den Container zum
+   Bezugsrahmen für position: fixed — Modale hingen dann an der Seite statt am
+   Sichtfenster und erschienen „irgendwo". */
 .tab-enter {
-  animation: tabEnter 0.16s ease-out both;
+  animation: tabEnter 0.16s ease-out backwards;
+}
+
+/* Vollbild-Ansicht: weiches Einblenden von unten */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: pageEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 /* Category row: slides in from the direction it came from */
@@ -422,3 +435,38 @@ html[data-theme="kontrast"].dark [class*="shadow-2xl"] {
 /* Trennlinien und Ränder eine Stufe kräftiger. */
 html[data-theme="kontrast"] [class*="border-gray-100"] { border-color: var(--color-gray-300); }
 html[data-theme="kontrast"].dark [class*="border-gray-700"] { border-color: var(--color-gray-600); }
+
+/* ── Eingabefelder auf dem Handy ───────────────────────────────────────────
+   iOS Safari zoomt beim Fokussieren in jedes Feld, dessen Schrift kleiner als
+   16px ist, und zoomt danach nicht von selbst zurück — das ist das „plötzlich
+   reingezoomt". Statt das Zoomen global zu verbieten (schlecht für
+   Barrierefreiheit) bekommen Felder auf Touch-Geräten 16px.
+   Steht ausserhalb von @layer und schlägt damit die Tailwind-Utilities (text-sm). */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Felder dürfen nie breiter als ihr Container werden. Besonders date-Felder
+   haben auf iOS eine eigene Mindestbreite und ragten sonst über den Rand;
+   in Grid-/Flex-Zeilen verhindert min-width: 0 das Aufblähen. */
+input, select, textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+input[type="date"],
+input[type="month"],
+input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+}
+
+/* Kein automatisches Hochskalieren der Schrift beim Drehen des Geräts. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}

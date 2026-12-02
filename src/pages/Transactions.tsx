@@ -4,6 +4,7 @@ import {
 } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { Budget, Category, Transaction } from '../types';
+import FullScreenPage from '../components/FullScreenPage';
 import Card from '../components/Card';
 import { amountToInput, isValidTaxSplit, parseAmount, round2 } from '../lib/money';
 import EmptyState from '../components/EmptyState';
@@ -313,7 +314,7 @@ export default function Transactions({
     category: filterCategory || undefined,
   }), [filterFrom, filterTo, filterType, filterCategory]);
 
-  const inputCls = 'border border-gray-200 dark:border-gray-600 rounded px-3 py-2.5 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-[#4A6FA5]';
+  const inputCls = 'border border-gray-200 dark:border-gray-600 rounded px-3 py-3 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-[#4A6FA5] min-h-[44px]';
 
   return (
     <div className="space-y-4">
@@ -641,21 +642,26 @@ export default function Transactions({
       {/* ── Edit Modal ───────────────────────────────────────────────── */}
       {editingTx && (() => {
         const catOptions = categories.filter(c => c.type === editForm.type).map(c => c.name);
-        const inputCls2 = 'w-full border border-gray-200 dark:border-gray-600 rounded px-3 py-2.5 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-[#4A6FA5]';
+        const inputCls2 = 'w-full border border-gray-200 dark:border-gray-600 rounded px-3 py-3 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-[#4A6FA5] min-h-[44px]';
         return (
-          <>
-            <div className="fixed inset-0 bg-black/50 z-40" onClick={() => setEditingTx(null)} />
-            <div className="modal-enter fixed inset-x-4 top-1/2 -translate-y-1/2 z-50 max-w-lg mx-auto">
-              <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl overflow-hidden">
-                <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-700">
-                  <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">Transaktion bearbeiten</p>
-                  <button onClick={() => setEditingTx(null)} className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 p-1">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </button>
-                </div>
-                <form onSubmit={handleEditSave} className="p-5 space-y-4 max-h-[70vh] overflow-y-auto">
+          <FullScreenPage
+            title="Transaktion bearbeiten"
+            onClose={() => setEditingTx(null)}
+            footer={
+              <div className="flex gap-3">
+                <button type="submit" form="edit-tx-form" disabled={editSaving}
+                  className="flex-1 py-3 text-sm font-semibold text-white rounded min-h-[44px] disabled:opacity-50"
+                  style={{ backgroundColor: ACCENT }}>
+                  {editSaving ? 'Speichern…' : 'Speichern'}
+                </button>
+                <button type="button" onClick={() => setEditingTx(null)}
+                  className="px-4 py-3 text-sm border border-gray-200 dark:border-gray-600 rounded text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 min-h-[44px]">
+                  Abbrechen
+                </button>
+              </div>
+            }
+          >
+            <form id="edit-tx-form" onSubmit={handleEditSave} className="space-y-4">
                   {/* Typ */}
                   <div className="flex rounded border border-gray-200 dark:border-gray-600 overflow-hidden">
                     {(['expense', 'income'] as const).map(t => (
@@ -716,21 +722,8 @@ export default function Transactions({
                     <input type="text" value={editForm.note ?? ''} onChange={e => setEditForm(f => ({ ...f, note: e.target.value }))} className={inputCls2} />
                   </div>
                   {editError && <p className="text-sm text-red-600 dark:text-red-400">{editError}</p>}
-                  <div className="flex gap-3 pt-1">
-                    <button type="submit" disabled={editSaving}
-                      className="flex-1 py-2.5 text-sm font-semibold text-white rounded disabled:opacity-50"
-                      style={{ backgroundColor: ACCENT }}>
-                      {editSaving ? 'Speichern…' : 'Speichern'}
-                    </button>
-                    <button type="button" onClick={() => setEditingTx(null)}
-                      className="px-4 py-2.5 text-sm border border-gray-200 dark:border-gray-600 rounded text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
-                      Abbrechen
-                    </button>
-                  </div>
                 </form>
-              </div>
-            </div>
-          </>
+          </FullScreenPage>
         );
       })()}
 

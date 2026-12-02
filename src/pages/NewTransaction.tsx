@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, type ChangeEvent, type KeyboardEv
 import { v4 as uuidv4 } from 'uuid';
 import { FREQUENCY_LABELS, type Budget, type Category, type Frequency, type SavingsPot, type Transaction } from '../types';
 import type { StorageAdapter } from '../lib/storage';
-import Card from '../components/Card';
+import { useNavigate } from 'react-router-dom';
+import FullScreenPage from '../components/FullScreenPage';
 import { ACCENT, formatDate, formatEuro, todayISO } from '../utils';
 import { anchorDayOf, calcNextDue } from '../hooks/useRecurringTransactions';
 import { saveReceipt, fileToDataUrl } from '../lib/receiptStorage';
@@ -65,6 +66,9 @@ export default function NewTransaction({
 }: Props) {
   const today = todayISO();
   const isBusiness = budgetType === 'business';
+  const navigate = useNavigate();
+  // Schließen = zurück dorthin, wo man herkam; ohne Verlauf (Direktaufruf) zum Dashboard.
+  const closeWizard = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/'));
 
   const [step, setStep]         = useState(0);
   const [type, setType]         = useState<TxType>('expense');
@@ -253,13 +257,13 @@ export default function NewTransaction({
   const typeLabel = type === 'expense' ? 'Ausgabe' : 'Einnahme';
 
   return (
-    <div className="max-w-lg mx-auto">
-      <Card className="p-5 md:p-6">
+    <FullScreenPage title="Neue Buchung" onClose={closeWizard}>
+      <div>
         {/* Kopf: Schrittanzeige */}
         <div className="mb-5">
           <div className="flex items-baseline justify-between gap-2">
             <h1 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-              {step === 0 ? 'Neue Buchung' : STEPS[step]}
+              {STEPS[step]}
             </h1>
             <span className="text-xs text-gray-400 dark:text-gray-500 tabular-nums">
               Schritt {step + 1} von {STEPS.length}
@@ -554,8 +558,8 @@ export default function NewTransaction({
             </div>
           </>
         )}
-      </Card>
-    </div>
+      </div>
+    </FullScreenPage>
   );
 }
 
