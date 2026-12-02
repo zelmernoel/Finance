@@ -383,7 +383,7 @@ export default function MainApp() {
         aria-hidden="true"
         className="fixed top-0 inset-x-0 z-[15] h-[env(safe-area-inset-top)] bg-page"
       />
-      <PullToRefresh onRefresh={async () => { await loadData({ silent: true }); }} />
+      <PullToRefresh />
       {!user && <GuestBanner />}
       <Navigation />
 

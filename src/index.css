@@ -494,3 +494,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+
+/* iOS-Speichen-Spinner: 12 Speichen, die in 12 festen Schritten weiterdrehen */
+@keyframes iosSpin { to { transform: rotate(360deg); } }
+.ios-spinner { animation: iosSpin 0.9s steps(12) infinite; }
